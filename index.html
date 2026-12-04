@@ -12,8 +12,8 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
-            background-color: #f7b5c4; /* Тот самый Pantone Flushing Pink */
-            color: #6b3e2e; /* Красивый молочный шоколад */
+            background-color: #f4a7c5; /* Розовый как на 2 фото */
+            color: #3a1c11; /* Темный шоколад как на 1 фото */
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
             position: relative;
@@ -39,15 +39,15 @@
             z-index: 2;
         }
 
-        /* --- ПАРЯЩИЕ ДЕКОРАЦИИ (ЯГОДЫ И ФРУКТЫ) --- */
+        /* --- ПАРЯЩИЕ ДЕКОРАЦИИ --- */
         .floating-decor {
             position: absolute;
             font-size: 3rem;
-            opacity: 0.25;
+            opacity: 0.3;
             z-index: 1;
             pointer-events: none;
             animation: floatDecor 8s infinite ease-in-out alternate;
-            filter: drop-shadow(0 10px 15px rgba(107, 62, 46, 0.1));
+            filter: drop-shadow(0 10px 15px rgba(58, 28, 17, 0.1));
         }
         @keyframes floatDecor {
             0% { transform: translateY(0) rotate(0deg) scale(1); }
@@ -61,26 +61,35 @@
             margin: auto;
             display: flex;
             flex-direction: column;
+            align-items: flex-start; /* Выравнивание для лесенки */
+            width: 100%;
+            max-width: 600px;
+            padding-left: 10%;
+        }
+
+        .title-line {
+            display: flex;
             align-items: center;
         }
 
-        .title-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            width: 100%;
-            max-width: 900px;
+        .line-1 { /* Bakes */
+            margin-left: 0;
+        }
+        .line-2 { /* by */
+            margin-left: 35%; /* Сдвиг вправо */
+        }
+        .line-3 { /* Aisha */
+            margin-left: 55%; /* Еще больше сдвиг вправо */
         }
 
         .word {
             font-family: 'Great Vibes', cursive;
-            font-size: clamp(2.8rem, 10vw, 6.5rem);
+            /* Увеличили размер букв */
+            font-size: clamp(3.5rem, 14vw, 8rem);
             display: inline-block;
             white-space: nowrap;
-            color: #6b3e2e;
-            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.2), 0 10px 20px rgba(107, 62, 46, 0.2);
+            color: #3a1c11; /* Очень темный шоколад */
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.2), 0 10px 20px rgba(58, 28, 17, 0.25);
         }
 
         .word .char {
@@ -98,7 +107,7 @@
             position: absolute;
             bottom: 40px;
             font-size: 0.9rem;
-            color: #6b3e2e;
+            color: #3a1c11;
             text-transform: uppercase;
             letter-spacing: 4px;
             animation: bounce 2s infinite;
@@ -120,7 +129,7 @@
             60% { transform: translateY(-7px); }
         }
 
-        /* --- ЭКРАН 2 (ТЕПЕРЬ МЕНЮ) --- */
+        /* --- ЭКРАН 2 (МЕНЮ) --- */
         .screen-2 {
             justify-content: flex-start;
             padding-top: 80px;
@@ -132,8 +141,8 @@
             font-family: 'Great Vibes', cursive;
             font-size: clamp(3rem, 10vw, 4.5rem);
             margin-bottom: 40px;
-            color: #6b3e2e;
-            text-shadow: 2px 4px 10px rgba(107, 62, 46, 0.1);
+            color: #3a1c11;
+            text-shadow: 2px 4px 10px rgba(58, 28, 17, 0.15);
         }
 
         .menu-container {
@@ -145,7 +154,7 @@
             padding: 40px 30px;
             border-radius: 40px;
             border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 30px 60px rgba(107, 62, 46, 0.1);
+            box-shadow: 0 30px 60px rgba(58, 28, 17, 0.1);
         }
 
         .menu-item {
@@ -160,11 +169,11 @@
 
         .menu-item-name {
             text-align: left;
-            color: #6b3e2e;
+            color: #3a1c11;
         }
 
         .menu-item-dots {
-            border-bottom: 2px dotted rgba(107, 62, 46, 0.4);
+            border-bottom: 2px dotted rgba(58, 28, 17, 0.4);
             min-width: 50px;
             align-self: baseline;
         }
@@ -173,16 +182,16 @@
             font-weight: 700;
             font-size: 1.1rem;
             color: #fff;
-            background: #6b3e2e; 
+            background: #3a1c11; 
             padding: 6px 14px;
             border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(107, 62, 46, 0.2);
+            box-shadow: 0 4px 10px rgba(58, 28, 17, 0.2);
             white-space: nowrap;
         }
 
         .divider {
             height: 2px;
-            background: linear-gradient(to right, transparent, rgba(107, 62, 46, 0.2), transparent);
+            background: linear-gradient(to right, transparent, rgba(58, 28, 17, 0.2), transparent);
             margin: 35px 0;
             border-radius: 2px;
         }
@@ -192,7 +201,7 @@
             font-size: clamp(2rem, 8vw, 2.8rem);
             margin-bottom: 20px;
             text-align: center;
-            color: #6b3e2e;
+            color: #3a1c11;
         }
 
         .extra-list {
@@ -213,19 +222,19 @@
             background: rgba(255, 255, 255, 0.5);
             border-radius: 12px;
             border: 1px solid rgba(255,255,255,0.7);
-            color: #6b3e2e;
+            color: #3a1c11;
         }
 
         .extra-list li::before {
             content: "•";
             position: absolute;
             left: 12px;
-            color: #6b3e2e;
+            color: #3a1c11;
             font-size: 1.5rem;
             line-height: 1;
         }
 
-        /* --- ЭКРАН 3 (ТЕПЕРЬ КОНТАКТЫ) --- */
+        /* --- ЭКРАН 3 (КОНТАКТЫ) --- */
         .title-row {
             display: flex;
             align-items: center;
@@ -238,8 +247,8 @@
             font-family: 'Great Vibes', cursive;
             font-size: clamp(2.5rem, 8vw, 4.5rem); 
             font-weight: 400; 
-            color: #6b3e2e; 
-            text-shadow: 0 4px 10px rgba(107, 62, 46, 0.15);
+            color: #3a1c11; 
+            text-shadow: 0 4px 10px rgba(58, 28, 17, 0.15);
         }
 
         .bow-icon {
@@ -254,7 +263,7 @@
             padding: 40px 30px;
             border-radius: 40px;
             border: 2px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 25px 50px rgba(107, 62, 46, 0.1);
+            box-shadow: 0 25px 50px rgba(58, 28, 17, 0.1);
             position: relative;
             overflow: hidden;
         }
@@ -303,8 +312,10 @@
             .menu-item-price { font-size: 0.95rem; padding: 4px 8px; }
             .menu-container { padding: 25px 15px; }
             .menu-item-dots { min-width: 25px; }
-            .title-container { gap: 8px; }
+            .title-line .word { font-size: 3.5rem; }
             .bow-icon { font-size: 1.5rem; }
+            .line-2 { margin-left: 30%; }
+            .line-3 { margin-left: 45%; }
         }
     </style>
 </head>
@@ -314,11 +325,14 @@
     <section class="screen screen-1">
         <div class="floating-decor" style="top: 15%; left: 10%; animation-delay: 0s;">🧁</div>
         <div class="floating-decor" style="top: 25%; right: 15%; animation-delay: 1s;">🍰</div>
-        <div class="floating-decor" style="bottom: 20%; left: 20%; animation-delay: 2s;">🍓</div>
+        <div class="floating-decor" style="bottom: 35%; left: 10%; animation-delay: 2s;">🍓</div> <!-- Клубничку подняли выше -->
         <div class="floating-decor" style="bottom: 30%; right: 10%; animation-delay: 0.5s;">✨</div>
 
         <div class="title-wrapper">
-            <h1 class="animated-title title-container" id="animatedText">Bakes by Aisha</h1>
+            <!-- Разбили на 3 строки и добавили классы для сдвига -->
+            <div class="title-line line-1"><span class="word" id="word1"></span></div>
+            <div class="title-line line-2"><span class="word" id="word2"></span></div>
+            <div class="title-line line-3"><span class="word" id="word3"></span></div>
         </div>
         
         <div class="scroll-down">Листайте вниз</div>
@@ -388,29 +402,28 @@
     </section>
 
     <script>
-        const container = document.getElementById('animatedText');
-        const text = container.textContent.trim();
-        container.innerHTML = '';
-        
-        let globalCharIndex = 0;
-        const words = text.split(' ');
-        
-        words.forEach((word) => {
-            const wordSpan = document.createElement('span');
-            wordSpan.className = 'word';
+        // Функция для разбивки слов на буквы
+        function animateText(elementId, text) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = '';
             
-            word.split('').forEach(char => {
+            text.split('').forEach((char, index) => {
                 const charSpan = document.createElement('span');
                 charSpan.className = 'char';
                 charSpan.textContent = char;
-                charSpan.style.animationDelay = `${0.1 + globalCharIndex * 0.08}s`;
-                wordSpan.appendChild(charSpan);
-                globalCharIndex++;
+                // Задержка для каждой буквы
+                charSpan.style.animationDelay = `${0.1 + index * 0.08}s`;
+                container.appendChild(charSpan);
             });
-            
-            container.appendChild(wordSpan);
-        });
+        }
 
+        // Запускаем анимацию для трех слов
+        animateText('word1', 'Bakes');
+        // Для "by" и "Aisha" добавляем небольшую задержку старта, чтобы шло по очереди
+        setTimeout(() => animateText('word2', 'by'), 500);
+        setTimeout(() => animateText('word3', 'Aisha'), 900);
+
+        // Появление при скролле
         const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
         const observer = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
