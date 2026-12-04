@@ -6,14 +6,14 @@
     <title>Bakes by Aisha</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* --- БАЗА --- */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
-            background-color: #f4a7c5; /* Розовый как на 2 фото */
-            color: #3a1c11; /* Темный шоколад как на 1 фото */
+            background-color: #f4a7c5; /* Розовый фон */
+            color: #3a1c11; /* Темный шоколад */
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
             position: relative;
@@ -60,36 +60,34 @@
         .title-wrapper {
             margin: auto;
             display: flex;
-            flex-direction: column;
-            align-items: flex-start; /* Выравнивание для лесенки */
-            width: 100%;
-            max-width: 600px;
-            padding-left: 10%;
-        }
-
-        .title-line {
-            display: flex;
+            justify-content: center;
             align-items: center;
+            width: 100%;
         }
 
-        .line-1 { /* Bakes */
-            margin-left: 0;
-        }
-        .line-2 { /* by */
-            margin-left: 35%; /* Сдвиг вправо */
-        }
-        .line-3 { /* Aisha */
-            margin-left: 55%; /* Еще больше сдвиг вправо */
+        .title-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 900px;
         }
 
         .word {
             font-family: 'Great Vibes', cursive;
-            /* Увеличили размер букв */
-            font-size: clamp(3.5rem, 14vw, 8rem);
+            /* Увеличили размер, чтобы буквы были крупнее */
+            font-size: clamp(3.2rem, 12vw, 7.5rem); 
+            /* Добавили жирность */
+            font-weight: 700; 
             display: inline-block;
             white-space: nowrap;
-            color: #3a1c11; /* Очень темный шоколад */
-            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.2), 0 10px 20px rgba(58, 28, 17, 0.25);
+            color: #3a1c11; /* Темный шоколад как на 1 фото */
+            /* Сделали более выраженную обводку/тень для объема */
+            text-shadow: 
+                0 2px 0 rgba(255, 255, 255, 0.3),
+                0 12px 25px rgba(58, 28, 17, 0.3);
         }
 
         .word .char {
@@ -312,10 +310,8 @@
             .menu-item-price { font-size: 0.95rem; padding: 4px 8px; }
             .menu-container { padding: 25px 15px; }
             .menu-item-dots { min-width: 25px; }
-            .title-line .word { font-size: 3.5rem; }
+            .title-container { gap: 8px; }
             .bow-icon { font-size: 1.5rem; }
-            .line-2 { margin-left: 30%; }
-            .line-3 { margin-left: 45%; }
         }
     </style>
 </head>
@@ -325,14 +321,12 @@
     <section class="screen screen-1">
         <div class="floating-decor" style="top: 15%; left: 10%; animation-delay: 0s;">🧁</div>
         <div class="floating-decor" style="top: 25%; right: 15%; animation-delay: 1s;">🍰</div>
-        <div class="floating-decor" style="bottom: 35%; left: 10%; animation-delay: 2s;">🍓</div> <!-- Клубничку подняли выше -->
+        <div class="floating-decor" style="bottom: 35%; left: 10%; animation-delay: 2s;">🍓</div>
         <div class="floating-decor" style="bottom: 30%; right: 10%; animation-delay: 0.5s;">✨</div>
 
         <div class="title-wrapper">
-            <!-- Разбили на 3 строки и добавили классы для сдвига -->
-            <div class="title-line line-1"><span class="word" id="word1"></span></div>
-            <div class="title-line line-2"><span class="word" id="word2"></span></div>
-            <div class="title-line line-3"><span class="word" id="word3"></span></div>
+            <!-- Вернули в одну строку -->
+            <h1 class="animated-title title-container" id="animatedText">Bakes by Aisha</h1>
         </div>
         
         <div class="scroll-down">Листайте вниз</div>
@@ -402,28 +396,29 @@
     </section>
 
     <script>
-        // Функция для разбивки слов на буквы
-        function animateText(elementId, text) {
-            const container = document.getElementById(elementId);
-            container.innerHTML = '';
+        const container = document.getElementById('animatedText');
+        const text = container.textContent.trim();
+        container.innerHTML = '';
+        
+        let globalCharIndex = 0;
+        const words = text.split(' ');
+        
+        words.forEach((word) => {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'word';
             
-            text.split('').forEach((char, index) => {
+            word.split('').forEach(char => {
                 const charSpan = document.createElement('span');
                 charSpan.className = 'char';
                 charSpan.textContent = char;
-                // Задержка для каждой буквы
-                charSpan.style.animationDelay = `${0.1 + index * 0.08}s`;
-                container.appendChild(charSpan);
+                charSpan.style.animationDelay = `${0.1 + globalCharIndex * 0.08}s`;
+                wordSpan.appendChild(charSpan);
+                globalCharIndex++;
             });
-        }
+            
+            container.appendChild(wordSpan);
+        });
 
-        // Запускаем анимацию для трех слов
-        animateText('word1', 'Bakes');
-        // Для "by" и "Aisha" добавляем небольшую задержку старта, чтобы шло по очереди
-        setTimeout(() => animateText('word2', 'by'), 500);
-        setTimeout(() => animateText('word3', 'Aisha'), 900);
-
-        // Появление при скролле
         const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
         const observer = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
