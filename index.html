@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakes by Aisha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #fdf5f7;
+            color: #4a2e1b;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .screen {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* ================= ЭКРАН 1 ================= */
+        .animated-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #4a2e1b;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            line-height: 1.2;
+        }
+
+        .animated-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= ЭКРАН 2 ================= */
+        .miss-cupcakes {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            margin-bottom: 40px;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background-color: #4a2e1b;
+            color: #fdf5f7;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: transform 0.3s, background-color 0.3s;
+            box-shadow: 0 4px 15px rgba(74, 46, 27, 0.2);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            background-color: #3a2214;
+        }
+
+        /* ================= ЭКРАН 3 ================= */
+        .screen-3 {
+            justify-content: flex-start;
+            padding-top: 80px;
+        }
+
+        .menu-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            margin-bottom: 50px;
+        }
+
+        .menu-list {
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        /* ИСПРАВЛЕНО: точки — отдельный flex-элемент */
+        .menu-item {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .menu-item-name {
+            flex-shrink: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 80%; /* защита от слишком длинных названий */
+        }
+
+        .menu-item-dots {
+            flex: 1;
+            border-bottom: 1px dotted rgba(74,46,27,0.4);
+            margin: 0 8px;
+            transform: translateY(-4px);
+        }
+
+        .menu-item-price {
+            flex-shrink: 0;
+            white-space: nowrap;
+            padding-left: 4px;
+        }
+
+        .extra-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .extra-list {
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+            list-style: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .extra-list li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .extra-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #4a2e1b;
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            .animated-title, .miss-cupcakes { font-size: 3.5rem; }
+            .menu-title { font-size: 3rem; }
+            .extra-title { font-size: 2.2rem; }
+            .menu-item, .extra-list { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЭКРАН 1 -->
+    <section class="screen screen-1">
+        <h1 class="animated-title" id="animatedText">Bakes by Aisha</h1>
+    </section>
+
+    <!-- ЭКРАН 2 -->
+    <section class="screen screen-2">
+        <h2 class="miss-cupcakes">Miss CupCakes</h2>
+        <a href="https://wa.me/79659540294" 
+           class="btn-whatsapp" 
+           target="_blank" 
+           rel="noopener noreferrer">
+           Написать в WhatsApp
+        </a>
+    </section>
+
+    <!-- ЭКРАН 3 -->
+    <section class="screen screen-3">
+        <h2 class="menu-title">Dessert menu</h2>
+        
+        <div class="menu-list">
+            <div class="menu-item">
+                <span class="menu-item-name">Фруктовый салат с мини-панкейками</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">250 ₽</span>
+            </div>
+            <div class="menu-item">
+                <span class="menu-item-name">Spaghetti блины</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">200 ₽</span>
+            </div>
+            <div class="menu-item">
+                <span class="menu-item-name">Пирожное картошка</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">100 ₽</span>
+            </div>
+            <div class="menu-item">
+                <span class="menu-item-name">Блины с нутеллой</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">150 ₽</span>
+            </div>
+        </div>
+
+        <h2 class="extra-title">Дополнительно:</h2>
+        <ul class="extra-list">
+            <li>Шоколад 2Х</li>
+            <li>Фрукты 2Х</li>
+            <li>Ягоды 2Х</li>
+            <li>Фисташковая начинка</li>
+        </ul>
+    </section>
+
+    <script>
+        const container = document.getElementById('animatedText');
+        const text = container.textContent.trim();
+        
+        container.innerHTML = '';
+        
+        text.split('').forEach((char, index) => {
+            const span = document.createElement('span');
+            span.textContent = char === ' ' ? '\u00A0' : char;
+            // Легкая пауза перед стартом + поочередное появление
+            span.style.animationDelay = `${0.1 + index * 0.1}s`;
+            container.appendChild(span);
+        });
+    </script>
+</body>
+</html>
