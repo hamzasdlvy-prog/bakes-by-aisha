@@ -72,8 +72,11 @@
             100% { transform: translateY(-40px) rotate(20deg) scale(1.1); }
         }
 
-        /* --- ЭКРАН 1 (ИСПРАВЛЕННЫЙ ЗАГОЛОВОК) --- */
-        .screen-1 { padding-bottom: 100px; }
+        /* --- ЭКРАН 1 (ИСПРАВЛЕНО НАЛОЖЕНИЕ) --- */
+        .screen-1 {
+            /* padding-bottom больше не нужен, используем margin-top: auto */
+            padding-bottom: 30px; 
+        }
 
         .title-container {
             display: flex;
@@ -90,8 +93,7 @@
             font-size: clamp(2.8rem, 10vw, 6.5rem);
             display: inline-block;
             white-space: nowrap;
-            color: #4a2e1b; /* Надежный шоколадный цвет */
-            /* Объемная тень */
+            color: #4a2e1b;
             text-shadow: 
                 0 2px 0 rgba(255, 255, 255, 0.6),
                 0 10px 20px rgba(74, 46, 27, 0.25);
@@ -109,8 +111,8 @@
         }
 
         .scroll-down {
-            position: absolute;
-            bottom: 30px; /* Жестко прижато к низу */
+            /* Вместо absolute используем margin-top: auto, чтобы прижать к низу */
+            margin-top: auto; 
             font-size: 0.9rem;
             color: #8a6f5c;
             text-transform: uppercase;
@@ -408,7 +410,7 @@
     </section>
 
     <script>
-        // Исправленная анимация
+        // Анимация
         const container = document.getElementById('animatedText');
         const text = container.textContent.trim();
         container.innerHTML = '';
